@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMatch AI - Gələcəyini Kəşf Et</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Modern CSS Reset & Variables */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a0ca3;
+            --secondary: #4cc9f0;
+            --accent: #f72585;
+            --text-main: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --gradient-text: linear-gradient(135deg, #4361ee 0%, #f72585 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+            background: var(--bg-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        body.nav-open {
+            overflow: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0.25rem;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            gap: 0.25rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+
+        .lang-toggle:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 16px -10px rgba(67, 97, 238, 0.6);
+        }
+
+        .lang-toggle button {
+            position: relative;
+            z-index: 2;
+            width: 60px;
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            border-radius: 999px;
+            padding: 0.35rem 0.75rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: color 0.25s ease;
+        }
+
+        .lang-toggle button:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .lang-toggle .lang-indicator {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            width: calc(50% - 6px);
+            border-radius: 999px;
+            background: var(--primary);
+            z-index: 1;
+            transition: transform 0.25s ease;
+        }
+
+        .lang-toggle[data-active="az"] .lang-indicator {
+            transform: translateX(100%);
+        }
+
+        .lang-toggle button.active {
+            color: white;
+        }
+
+        /* Plan Switcher */
+        .plan-switcher {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .plan-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0.4rem;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+            gap: 0.25rem;
+        }
+
+        .plan-tab {
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .plan-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .plan-tab:not(.active):hover {
+            background: var(--bg-light);
+        }
+
+        /* Premium Card Styles */
+        .premium-card {
+            position: relative;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: inherit;
+            z-index: 1;
+        }
+
+        .premium-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .coming-soon-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        /* Premium Section */
+        .premium-section {
+            display: none;
+        }
+
+        .premium-section.active {
+            display: block;
+        }
+
+        .free-section {
+            display: block;
+        }
+
+        .free-section.hidden {
+            display: none;
+        }
+
+        /* Background Elements */
+        .blob-cont {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+
+        .blob-1 {
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: #4cc9f0;
+            opacity: 0.2;
+        }
+
+        .blob-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 40vw;
+            height: 40vw;
+            background: #4361ee;
+            opacity: 0.2;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            top: 40%;
+            left: 40%;
+            width: 30vw;
+            height: 30vw;
+            background: #f72585;
+            opacity: 0.15;
+            animation-duration: 15s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(30px, 50px) rotate(10deg);
+            }
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        nav.scrolled {
+            padding: 1rem 5%;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links .nav-link {
+            position: relative;
+            padding-bottom: 0.2rem;
+        }
+
+        .nav-links .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-links .nav-link:hover {
+            color: var(--primary-dark);
+        }
+
+        .nav-links .nav-link:hover::after {
+            transform: scaleX(1);
+        }
+
+        .btn-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.6rem;
+            background: var(--primary);
+            color: white !important;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-nav:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-nav-icon {
+            font-size: 1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-nav:hover .btn-nav-icon {
+            transform: translateX(3px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 999px;
+            padding: 0.35rem 0.75rem;
+            box-shadow: 0 8px 16px -8px rgba(15, 23, 42, 0.3);
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .mobile-menu-btn:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .mobile-menu-btn[aria-expanded="true"] {
+            background: rgba(67, 97, 238, 0.1);
+        }
+
+        .menu-icon,
+        .menu-icon::before,
+        .menu-icon::after {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--text-main);
+            border-radius: 999px;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .menu-icon {
+            position: relative;
+        }
+
+        .menu-icon::before,
+        .menu-icon::after {
+            content: '';
+            position: absolute;
+            left: 0;
+        }
+
+        .menu-icon::before {
+            top: -6px;
+        }
+
+        .menu-icon::after {
+            top: 6px;
+        }
+
+        .mobile-menu-btn[aria-expanded="true"] .menu-icon {
+            background: transparent;
+        }
+
+        .mobile-menu-btn[aria-expanded="true"] .menu-icon::before {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .mobile-menu-btn[aria-expanded="true"] .menu-icon::after {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 5% 4rem;
+            gap: 4rem;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-visual {
+            flex: 1;
+            position: relative;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .gradient-text {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 20px -5px rgba(67, 97, 238, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px rgba(67, 97, 238, 0.5);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Glass Card Visual */
+        .app-preview {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
+            transition: 0.5s;
+        }
+
+        .app-preview:hover {
+            transform: perspective(1000px) rotateY(0) rotateX(0);
+        }
+
+        /* Signup CTA */
+        .signup-section {
+            padding: 4rem 5% 2rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .signup-card {
+            width: 100%;
+            max-width: 1100px;
+            background: linear-gradient(120deg, rgba(67, 97, 238, 0.12), rgba(247, 37, 133, 0.1));
+            border: 1px solid rgba(67, 97, 238, 0.2);
+            border-radius: 28px;
+            padding: 2.5rem 3rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            box-shadow: 0 30px 60px -40px rgba(15, 23, 42, 0.35);
+        }
+
+        .signup-text {
+            flex: 1 1 320px;
+        }
+
+        .signup-text h3 {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .signup-text p {
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        .signup-form {
+            flex: 1 1 360px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .signup-input-group {
+            display: flex;
+            gap: 0.75rem;
+            background: white;
+            padding: 0.4rem;
+            border-radius: 14px;
+            border: 1px solid rgba(99, 102, 241, 0.25);
+        }
+
+        .signup-input-group input {
+            flex: 1;
+            border: none;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .signup-input-group button {
+            border: none;
+            background: var(--primary);
+            color: white;
+            padding: 0.9rem 1.8rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .signup-input-group button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .signup-disclaimer {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        .signup-message {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .signup-message.visible {
+            opacity: 1;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-green {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-blue {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* Features */
+        .features {
+            padding: 6rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* Stats Strip */
+        .stats-strip {
+            background: var(--text-main);
+            color: white;
+            padding: 4rem 5%;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            border-radius: 30px;
+            margin: 0 5%;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 5% 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            background: white;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            color: var(--text-light);
+        }
+
+        @media (max-width: 900px) {
+            nav {
+                padding: 1.25rem 6%;
+            }
+
+            .mobile-menu-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                margin-left: auto;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: min(320px, 80vw);
+                height: 100vh;
+                background: rgba(255, 255, 255, 0.97);
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                gap: 1.5rem;
+                padding: 6rem 2rem 2rem;
+                transition: right 0.3s ease;
+                box-shadow: -4px 0 30px rgba(15, 23, 42, 0.15);
+                z-index: 99;
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .nav-links a,
+            .nav-links .lang-toggle,
+            .nav-links .btn-nav {
+                width: 100%;
+            }
+
+            .nav-links .btn-nav {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 7rem;
+            }
+
+            .hero-visual {
+                width: 100%;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .cta-group .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .app-preview {
+                transform: none;
+            }
+
+            .signup-card {
+                padding: 2rem;
+            }
+
+            .signup-input-group {
+                flex-direction: column;
+            }
+
+            .signup-input-group button,
+            .signup-input-group input {
+                width: 100%;
+            }
+
+            .stat-row {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .stats-strip {
+                margin: 0;
+                border-radius: 0;
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 540px) {
+            nav {
+                padding: 1rem 5%;
+            }
+
+            .plan-tabs {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .plan-tab {
+                width: 100%;
+                text-align: center;
+            }
+
+            .glass-card,
+            .app-preview,
+            .signup-card {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Blobs -->
+    <div class="blob-cont">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav>
+        <a href="#" class="logo">
+            <span>🎓</span> EduMatch AI
+        </a>
+        <button class="mobile-menu-btn" id="mobileNavToggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+        <div class="nav-links">
+            <a href="#features" class="nav-link" id="nav-how">Necə İşləyir?</a>
+            <a href="#stats" class="nav-link" id="nav-results">Nəticələr</a>
+            <a href="faq.html" class="nav-link" id="nav-faq">FAQ</a>
+            <div class="lang-toggle" id="langToggle" data-active="en" role="group" aria-label="Language toggle">
+                <button type="button" class="lang-option active" data-lang="en" aria-pressed="true">EN</button>
+                <button type="button" class="lang-option" data-lang="az" aria-pressed="false">AZ</button>
+                <span class="lang-indicator" aria-hidden="true"></span>
+            </div>
+            <a href="index.html" class="btn-nav" id="nav-cta">
+                <span id="nav-cta-text">Tətbiqə Başla</span>
+                <span class="btn-nav-icon" aria-hidden="true">→</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <div style="display: inline-block; padding: 0.5rem 1rem; background: rgba(67, 97, 238, 0.1); color: var(--primary); border-radius: 50px; font-weight: 600; font-size: 0.9rem; margin-bottom: 1.5rem;"
+                id="hero-badge">
+                ✨ 2025 Təqaüd Bazası Yeniləndi
+            </div>
+            <h1>
+                <span id="hero-title-1">Xəyallarındakı Təhsili</span> <br>
+                <span class="gradient-text" id="hero-title-2">AI ilə Kəşf Et</span>
+            </h1>
+            <p id="hero-subtitle">
+                Süni intellekt sizin akademik profilinizi analiz edir və İngiltərənin ən prestijli universitetlərində
+                sizə uyğun təqaüdləri tapır.
+            </p>
+            <div class="cta-group">
+                <a href="index.html" class="btn btn-primary" id="cta-primary">
+                    🚀 İndi Yoxla
+                </a>
+                <a href="#features" class="btn btn-outline" id="cta-secondary">
+                    🎥 Necə İşləyir?
+                </a>
+            </div>
+            <div style="margin-top: 2rem; height: 32px;"></div>
+        </div>
+
+        <div class="hero-visual">
+            <!-- Plan Switcher -->
+            <div class="plan-switcher">
+                <div class="plan-tabs">
+                    <button class="plan-tab active" data-plan="free" id="plan-free-btn">Free</button>
+                    <button class="plan-tab" data-plan="premium" id="plan-premium-btn">Premium 🔒</button>
+                </div>
+            </div>
+
+            <!-- Free Plan Preview -->
+            <div class="app-preview free-section" id="free-preview">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 2rem;">
+                    <div>
+                        <h4 style="font-size: 1.2rem;" id="preview-title">Tövsiyə Olunanlar</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-light);" id="preview-subtitle">Sizin profilinizə
+                            əsasən</p>
+                    </div>
+                    <div
+                        style="width: 40px; height: 40px; background: var(--bg-light); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        👤</div>
+                </div>
+
+                <!-- Mockup Items -->
+                <div class="stat-row">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <div
+                            style="width: 40px; height: 40px; background: #ffe4e6; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            🏛️</div>
+                        <div>
+                            <div style="font-weight: 700;">Chevening Scholarship</div>
+                            <div style="font-size: 0.8rem; color: var(--text-light);">UK Government</div>
+                        </div>
+                    </div>
+                    <span class="badge badge-green" id="match-1">98% Uyğun</span>
+                </div>
+
+                <div class="stat-row">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <div
+                            style="width: 40px; height: 40px; background: #e0f2fe; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            🎓</div>
+                        <div>
+                            <div style="font-weight: 700;">Gates Cambridge</div>
+                            <div style="font-size: 0.8rem; color: var(--text-light);">University of Cambridge</div>
+                        </div>
+                    </div>
+                    <span class="badge badge-blue" id="match-2">92% Uyğun</span>
+                </div>
+
+                <div class="stat-row">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <div
+                            style="width: 40px; height: 40px; background: #f3e8ff; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            🔬</div>
+                        <div>
+                            <div style="font-weight: 700;">Rhodes Scholarship</div>
+                            <div style="font-size: 0.8rem; color: var(--text-light);">University of Oxford</div>
+                        </div>
+                    </div>
+                    <span class="badge badge-green" id="match-3">89% Uyğun</span>
+                </div>
+            </div>
+
+            <!-- Premium Plan Preview (Disabled UI) -->
+            <div class="app-preview premium-section" id="premium-preview">
+                <div class="premium-badge">🔒 Premium</div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 2rem;">
+                    <div>
+                        <h4 style="font-size: 1.2rem;" id="premium-preview-title">Premium Xüsusiyyətlər</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-light);" id="premium-preview-subtitle">Gələcəkdə
+                            əlçatan</p>
+                    </div>
+                    <div
+                        style="width: 40px; height: 40px; background: var(--bg-light); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        👤</div>
+                </div>
+
+                <!-- Premium Locked Items -->
+                <div class="stat-row premium-card">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <div
+                            style="width: 40px; height: 40px; background: #fef3c7; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            📊</div>
+                        <div>
+                            <div style="font-weight: 700;" id="premium-feat-1">Ətraflı Analitika</div>
+                            <div style="font-size: 0.8rem; color: var(--text-light);">Detailed Analytics</div>
+                        </div>
+                    </div>
+                    <span class="coming-soon-badge">Coming Soon</span>
+                </div>
+
+                <div class="stat-row premium-card">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <div
+                            style="width: 40px; height: 40px; background: #fce7f3; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            📝</div>
+                        <div>
+                            <div style="font-weight: 700;" id="premium-feat-2">CV Analizi</div>
+                            <div style="font-size: 0.8rem; color: var(--text-light);">CV Analysis</div>
+                        </div>
+                    </div>
+                    <span class="coming-soon-badge">Coming Soon</span>
+                </div>
+
+                <div class="stat-row premium-card">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <div
+                            style="width: 40px; height: 40px; background: #d1fae5; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            🤖</div>
+                        <div>
+                            <div style="font-weight: 700;" id="premium-feat-3">AI Məsləhətçi</div>
+                            <div style="font-size: 0.8rem; color: var(--text-light);">AI Advisor</div>
+                        </div>
+                    </div>
+                    <span class="coming-soon-badge">Coming Soon</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signup CTA -->
+    <section class="signup-section" id="signup">
+        <div class="signup-card">
+            <div class="signup-text">
+                <h3 id="signup-title">Get early access to EduMatch Premium</h3>
+                <p id="signup-subtitle">Leave your email to join the waitlist and receive curated scholarship tips every
+                    month.</p>
+            </div>
+            <form class="signup-form" id="signupForm">
+                <div class="signup-input-group">
+                    <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                    <button type="submit" id="signup-cta">Notify me</button>
+                </div>
+                <p class="signup-disclaimer" id="signup-disclaimer">No spam. Only hand-picked scholarships and product
+                    updates.</p>
+                <p class="signup-message" id="signup-message"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Stats Strip -->
+    <div class="stats-strip" id="stats">
+        <div class="stat-item">
+            <div class="stat-num">240+</div>
+            <div class="stat-label" id="stat-label-1">Aktiv Təqaüd</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">85%</div>
+            <div class="stat-label" id="stat-label-2">Dəqiq Proqnoz</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">8+</div>
+            <div class="stat-label" id="stat-label-3">Ölkə</div>
+        </div>
+    </div>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="section-title">
+            <h2 id="features-title">Niyə EduMatch AI?</h2>
+            <p style="color: var(--text-light);" id="features-subtitle">Ənənəvi axtarış üsullarından 10 qat daha sürətli
+                və dəqiq.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="icon-box">🧠</div>
+                <h3 id="feature-1-title">Machine Learning</h3>
+                <p style="color: var(--text-light);" id="feature-1-desc">Sadə filtr deyil. Modelimiz minlərlə keçmiş
+                    məlumat əsasında sizin qəbul şansınızı hesablayır.</p>
+            </div>
+            <div class="card">
+                <div class="icon-box">⚡</div>
+                <h3 id="feature-2-title">Anında Nəticə</h3>
+                <p style="color: var(--text-light);" id="feature-2-desc">GPA və IELTS balınızı daxil edin, saniyələr
+                    içində sizə özəl siyahını əldə edin.</p>
+            </div>
+            <div class="card">
+                <div class="icon-box">🎯</div>
+                <h3 id="feature-3-title">Dəqiq Hədəfləmə</h3>
+                <p style="color: var(--text-light);" id="feature-3-desc">Vaxtınızı uyğun olmayan proqramlara sərf
+                    etməyin. Yalnız real şansınız olan yerləri görün.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <a href="#" class="logo" style="margin-bottom: 1rem;">🎓 EduMatch AI</a>
+                <p style="color: var(--text-light);" id="footer-desc">
+                    Tələbələrin xaricdə təhsil xəyallarını reallaşdırmaq üçün ən müasir texnologiyaları istifadə edirik.
+                </p>
+            </div>
+            <div>
+                <h4 id="footer-platform">Platforma</h4>
+                <ul style="list-style: none; margin-top: 1rem; line-height: 2;">
+                    <li><a href="#" style="color: var(--text-light); text-decoration: none;"
+                            id="footer-about">Haqqımızda</a></li>
+                    <li><a href="#" style="color: var(--text-light); text-decoration: none;"
+                            id="footer-services">Xidmətlər</a></li>
+                    <li><a href="#" style="color: var(--text-light); text-decoration: none;"
+                            id="footer-privacy">Məxfilik</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 id="footer-contact">Əlaqə</h4>
+                <ul style="list-style: none; margin-top: 1rem; line-height: 2;">
+                    <li><a href="#" style="color: var(--text-light); text-decoration: none;">info@edumatch.ai</a></li>
+                    <li><a href="#" style="color: var(--text-light); text-decoration: none;" id="footer-location">Bakı,
+                            Azərbaycan</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p id="footer-copyright">© 2025 EduMatch AI. Bütün hüquqlar qorunur.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        const navLinksContainer = document.querySelector('.nav-links');
+        const mobileNavToggle = document.getElementById('mobileNavToggle');
+
+        const closeMobileNav = () => {
+            if (navLinksContainer) {
+                navLinksContainer.classList.remove('open');
+            }
+            if (mobileNavToggle) {
+                mobileNavToggle.setAttribute('aria-expanded', 'false');
+            }
+            document.body.classList.remove('nav-open');
+        };
+
+        if (mobileNavToggle && navLinksContainer) {
+            mobileNavToggle.addEventListener('click', () => {
+                const isOpen = navLinksContainer.classList.toggle('open');
+                mobileNavToggle.setAttribute('aria-expanded', String(isOpen));
+                document.body.classList.toggle('nav-open', isOpen);
+            });
+
+            navLinksContainer.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => closeMobileNav());
+            });
+        }
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 900) {
+                closeMobileNav();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeMobileNav();
+            }
+        });
+
+        // Language Dictionary
+        const translations = {
+            az: {
+                'nav-how': 'Necə İşləyir?',
+                'nav-results': 'Nəticələr',
+                'nav-faq': 'FAQ',
+                'nav-cta-text': 'Tətbiqə Başla',
+                'hero-badge': '✨ 2025 Təqaüd Bazası Yeniləndi',
+                'hero-title-1': 'Xəyallarındakı Təhsili',
+                'hero-title-2': 'AI ilə Kəşf Et',
+                'hero-subtitle': 'Süni intellekt sizin akademik profilinizi analiz edir və İngiltərənin ən prestijli universitetlərində sizə uyğun təqaüdləri tapır.',
+                'cta-primary': '🚀 İndi Yoxla',
+                'cta-secondary': '🎥 Necə İşləyir?',
+                'hero-users': '1,200+ tələbə artıq istifadə etdi',
+                'plan-free-btn': 'Pulsuz',
+                'plan-premium-btn': 'Premium 🔒',
+                'preview-title': 'Tövsiyə Olunanlar',
+                'preview-subtitle': 'Sizin profilinizə əsasən',
+                'match-1': '98% Uyğun',
+                'match-2': '92% Uyğun',
+                'match-3': '89% Uyğun',
+                'premium-preview-title': 'Premium Xüsusiyyətlər',
+                'premium-preview-subtitle': 'Gələcəkdə əlçatan',
+                'premium-feat-1': 'Ətraflı Analitika',
+                'premium-feat-2': 'CV Analizi',
+                'premium-feat-3': 'AI Məsləhətçi',
+                'signup-title': 'EduMatch Premium üçün gözləmə siyahısına qoşul',
+                'signup-subtitle': 'Email ünvanını daxil et, hər ay özünə uyğun təqaüd yenilikləri al.',
+                'signupEmail': 'Email ünvanını daxil et',
+                'signup-cta': 'Məni xəbərdar et',
+                'signup-disclaimer': 'Spam yoxdur. Yalnız seçilmiş təqaüdlər və yeniliklər.',
+                'stat-label-1': 'Aktiv Təqaüd',
+                'stat-label-2': 'Dəqiq Proqnoz',
+                'stat-label-3': 'Ölkə',
+                'features-title': 'Niyə EduMatch AI?',
+                'features-subtitle': 'Ənənəvi axtarış üsullarından 10 qat daha sürətli və dəqiq.',
+                'feature-1-title': 'Machine Learning',
+                'feature-1-desc': 'Sadə filtr deyil. Modelimiz minlərlə keçmiş məlumat əsasında sizin qəbul şansınızı hesablayır.',
+                'feature-2-title': 'Anında Nəticə',
+                'feature-2-desc': 'GPA və IELTS balınızı daxil edin, saniyələr içində sizə özəl siyahını əldə edin.',
+                'feature-3-title': 'Dəqiq Hədəfləmə',
+                'feature-3-desc': 'Vaxtınızı uyğun olmayan proqramlara sərf etməyin. Yalnız real şansınız olan yerləri görün.',
+                'footer-desc': 'Tələbələrin xaricdə təhsil xəyallarını reallaşdırmaq üçün ən müasir texnologiyaları istifadə edirik.',
+                'footer-platform': 'Platforma',
+                'footer-about': 'Haqqımızda',
+                'footer-services': 'Xidmətlər',
+                'footer-privacy': 'Məxfilik',
+                'footer-contact': 'Əlaqə',
+                'footer-location': 'Bakı, Azərbaycan',
+                'footer-copyright': '© 2025 EduMatch AI. Bütün hüquqlar qorunur.'
+            },
+            en: {
+                'nav-how': 'How it Works?',
+                'nav-results': 'Results',
+                'nav-faq': 'FAQ',
+                'nav-cta-text': 'Get Started',
+                'hero-badge': '✨ 2025 Scholarship Database Updated',
+                'hero-title-1': 'Discover Your Dream',
+                'hero-title-2': 'Education with AI',
+                'hero-subtitle': 'AI analyzes your academic profile and finds the most suitable scholarships at UK\'s most prestigious universities.',
+                'cta-primary': '🚀 Check Now',
+                'cta-secondary': '🎥 How it Works?',
+                'hero-users': '1,200+ students already used',
+                'plan-free-btn': 'Free',
+                'plan-premium-btn': 'Premium 🔒',
+                'preview-title': 'Recommended',
+                'preview-subtitle': 'Based on your profile',
+                'match-1': '98% Match',
+                'match-2': '92% Match',
+                'match-3': '89% Match',
+                'premium-preview-title': 'Premium Features',
+                'premium-preview-subtitle': 'Coming Soon',
+                'premium-feat-1': 'Detailed Analytics',
+                'premium-feat-2': 'CV Analysis',
+                'premium-feat-3': 'AI Advisor',
+                'signup-title': 'Get early access to EduMatch Premium',
+                'signup-subtitle': 'Join the waitlist and receive curated scholarship tips every month.',
+                'signupEmail': 'Enter your email',
+                'signup-cta': 'Notify me',
+                'signup-disclaimer': 'No spam. Only hand-picked scholarships and product updates.',
+                'stat-label-1': 'Active Scholarships',
+                'stat-label-2': 'Accuracy Rate',
+                'stat-label-3': 'Countries',
+                'features-title': 'Why EduMatch AI?',
+                'features-subtitle': '10x faster and more accurate than traditional search methods.',
+                'feature-1-title': 'Machine Learning',
+                'feature-1-desc': 'Not just a filter. Our model calculates your admission chances based on thousands of past data.',
+                'feature-2-title': 'Instant Results',
+                'feature-2-desc': 'Enter your GPA and IELTS score, get your personalized list in seconds.',
+                'feature-3-title': 'Precise Targeting',
+                'feature-3-desc': 'Don\'t waste time on unsuitable programs. See only where you have real chances.',
+                'footer-desc': 'We use cutting-edge technologies to help students achieve their dream of studying abroad.',
+                'footer-platform': 'Platform',
+                'footer-about': 'About Us',
+                'footer-services': 'Services',
+                'footer-privacy': 'Privacy',
+                'footer-contact': 'Contact',
+                'footer-location': 'Baku, Azerbaijan',
+                'footer-copyright': '© 2025 EduMatch AI. All rights reserved.'
+            }
+        };
+
+        let currentLang = 'en';
+
+        // Language Toggle
+        const langToggle = document.getElementById('langToggle');
+        document.documentElement.lang = currentLang;
+        langToggle.dataset.active = currentLang;
+        document.querySelectorAll('.lang-option').forEach(opt => {
+            const isActive = opt.dataset.lang === currentLang;
+            opt.classList.toggle('active', isActive);
+            opt.setAttribute('aria-pressed', isActive);
+        });
+        langToggle.addEventListener('click', (e) => {
+            const target = e.target.closest('.lang-option');
+            if (target) {
+                const newLang = target.dataset.lang;
+                if (newLang !== currentLang) {
+                    currentLang = newLang;
+
+                    document.querySelectorAll('.lang-option').forEach(opt => {
+                        const isActive = opt.dataset.lang === newLang;
+                        opt.classList.toggle('active', isActive);
+                        opt.setAttribute('aria-pressed', isActive);
+                    });
+
+                    langToggle.dataset.active = newLang;
+                    document.documentElement.lang = newLang;
+                    updateLanguage(newLang);
+                }
+            }
+        });
+
+        function updateLanguage(lang) {
+            const texts = translations[lang];
+            for (const [id, text] of Object.entries(texts)) {
+                const element = document.getElementById(id);
+                if (element) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = text;
+                    } else {
+                        element.innerHTML = text;
+                    }
+                }
+            }
+        }
+
+        // Apply English copy on initial load
+        updateLanguage(currentLang);
+
+        // Plan Switcher
+        const planTabs = document.querySelectorAll('.plan-tab');
+        const freePreview = document.getElementById('free-preview');
+        const premiumPreview = document.getElementById('premium-preview');
+
+        planTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const plan = tab.dataset.plan;
+
+                // Update tab UI
+                planTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                // Show/hide sections
+                if (plan === 'free') {
+                    freePreview.classList.remove('hidden');
+                    freePreview.classList.add('active');
+                    premiumPreview.classList.remove('active');
+                } else {
+                    freePreview.classList.add('hidden');
+                    freePreview.classList.remove('active');
+                    premiumPreview.classList.add('active');
+                }
+            });
+        });
+
+        // Signup form handler
+        const signupForm = document.getElementById('signupForm');
+        const signupEmail = document.getElementById('signupEmail');
+        const signupMessage = document.getElementById('signup-message');
+        const signupSuccessCopy = {
+            en: 'Thanks! You are on the waitlist. We will reach out soon.',
+            az: 'Təşəkkürlər! Gözləmə siyahısına əlavə olundunuz və tezliklə sizinlə əlaqə saxlayacağıq.'
+        };
+
+        if (signupForm && signupEmail) {
+            signupForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const emailValue = signupEmail.value.trim();
+                if (!emailValue) return;
+
+                if (signupMessage) {
+                    signupMessage.textContent = signupSuccessCopy[currentLang] || signupSuccessCopy.en;
+                    signupMessage.classList.add('visible');
+                    setTimeout(() => signupMessage.classList.remove('visible'), 5000);
+                }
+
+                signupForm.reset();
+            });
+        }
+    </script>
+</body>
+
+</html>

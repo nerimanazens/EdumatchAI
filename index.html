@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMatch AI - Təqaüd Tövsiyə Sistemi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Background Blobs -->
+    <div class="blob-cont">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Top Bar with Back Link and Language Toggle -->
+        <div class="top-bar">
+            <a href="landingpage.html" class="back-link" data-translate="backLink">
+                ← Ana Səhifəyə Qayıt
+            </a>
+            <div class="lang-toggle" data-active="en">
+                <button class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+                <button class="lang-btn" data-lang="az" aria-pressed="false">AZ</button>
+                <span class="lang-indicator" aria-hidden="true"></span>
+            </div>
+        </div>
+
+        <!-- Plan Switcher -->
+        <div class="plan-switcher" data-active="free">
+            <button class="plan-btn active" data-plan="free" data-translate="planFree"
+                aria-pressed="true">Pulsuz</button>
+            <button class="plan-btn" data-plan="premium" data-translate="planPremium" aria-pressed="false">Premium
+                🔒</button>
+            <span class="plan-indicator" aria-hidden="true"></span>
+        </div>
+
+        <div id="premiumNotice" class="premium-banner hidden" data-translate="premiumNotice">
+            Premium versiya tezliklə aktivləşəcək. Gözləmədə qalın!
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <a href="landingpage.html" class="logo">
+                <span class="logo-icon">🎓</span>
+                <span
+                    style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--primary-dark);">EduMatch
+                    AI</span>
+            </a>
+            <div id="hero-badge" data-translate="heroBadge"
+                style="display: inline-block; padding: 0.5rem 1rem; background: rgba(67, 97, 238, 0.1); color: var(--primary); border-radius: 50px; font-weight: 600; font-size: 0.9rem; margin-bottom: 1rem;">
+                ✨ Powered by AI
+            </div>
+            <h1 data-translate="mainTitle">EduMatch AI ilə Təqaüd Tap</h1>
+            <p class="tagline" data-translate="mainSubtitle">AI ilə sizə ən uyğun təqaüdləri kəşf edin</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Form -->
+            <section class="form-section glass-card">
+                <h2>📝 Profilinizi daxil edin</h2>
+
+                <form id="scholarshipForm">
+                    <div class="form-grid">
+                        <!-- GPA -->
+                        <div class="form-group">
+                            <label for="gpa" data-translate="gpaLabel">
+                                <span class="label-icon">📊</span>
+                                GPA (4.0 üzərindən)
+                            </label>
+                            <input type="number" id="gpa" name="gpa" min="2.0" max="4.0" step="0.01" value="3.5"
+                                required>
+                            <span class="input-hint">2.0 - 4.0 arası</span>
+                        </div>
+
+                        <!-- IELTS -->
+                        <div class="form-group">
+                            <label for="ielts" data-translate="ieltsLabel">
+                                <span class="label-icon">🗣️</span>
+                                IELTS Balı
+                            </label>
+                            <input type="number" id="ielts" name="ielts" min="5.0" max="9.0" step="0.5" value="7.0"
+                                required>
+                            <span class="input-hint">5.0 - 9.0 arası</span>
+                        </div>
+
+                        <!-- Degree Level -->
+                        <div class="form-group">
+                            <label for="degree" data-translate="degreeLabel">
+                                <span class="label-icon">🎓</span>
+                                Təhsil Səviyyəsi
+                            </label>
+                            <select id="degree" name="degree" required>
+                                <option value="Bachelor" data-translate="degreeBachelor">Bakalavr</option>
+                                <option value="Masters" selected data-translate="degreeMaster">Magistr</option>
+                                <option value="PhD" data-translate="degreePhd">Doktorantura (PhD)</option>
+                                <option value="Research Degree">Tədqiqat Dərəcəsi</option>
+                            </select>
+                        </div>
+
+                        <!-- Subject -->
+                        <div class="form-group">
+                            <label for="subject" data-translate="subjectLabel">
+                                <span class="label-icon">📚</span>
+                                İxtisas
+                            </label>
+                            <select id="subject" name="subject" required>
+                                <option value="All Subjects" selected>Bütün İxtisaslar</option>
+                            </select>
+
+                        </div>
+
+                        <!-- Country -->
+                        <div class="form-group">
+                            <label for="country" data-translate="countryLabel">
+                                <span class="label-icon">🌍</span>
+                                Ölkə
+                            </label>
+                            <select id="country" name="country">
+                                <option value="" selected data-translate="countryAll">Bütün Ölkələr</option>
+                                <option value="UK">UK (Böyük Britaniya)</option>
+                                <option value="USA">USA (Amerika)</option>
+                                <option value="Canada">Canada (Kanada)</option>
+                                <option value="Australia">Australia (Avstraliya)</option>
+                                <option value="New Zealand">New Zealand (Yeni Zelandiya)</option>
+                                <option value="France">France (Fransa)</option>
+                                <option value="Sweden">Sweden (İsveç)</option>
+                                <option value="Switzerland">Switzerland (İsveçrə)</option>
+                                <option value="China">China (Çin)</option>
+                            </select>
+                        </div>
+
+                        <!-- Funding -->
+                        <div class="form-group">
+                            <label for="funding" data-translate="fundingLabel">
+                                <span class="label-icon">💰</span>
+                                Maliyyələşmə
+                            </label>
+                            <select id="funding" name="funding">
+                                <option value="" selected data-translate="fundingAll">Hamısı</option>
+                                <option value="Fully Funded" data-translate="fullyFunded">Tam maliyyələşən</option>
+                                <option value="Partial" data-translate="partialFunding">Qismən maliyyələşən</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="searchBtn">
+                        <span class="btn-icon">✨</span>
+                        <span data-translate="searchBtn">Təqaüdləri Tap</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Loading -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p data-translate="loadingText">Süni intellekt məlumatları analiz edir...</p>
+            </div>
+
+            <!-- Results -->
+            <section id="results" class="results-section glass-card hidden">
+                <div class="results-header">
+                    <h2 data-translate="resultsTitle">🎯 Tövsiyə olunan təqaüdlər</h2>
+                    <span id="resultCount" class="result-count">0 nəticə</span>
+                </div>
+
+                <div id="scholarshipList" class="scholarship-list">
+                    <!-- Scholarships will be inserted here -->
+                </div>
+            </section>
+
+
+
+            <!-- Stats Strip -->
+            <div class="stats-strip">
+                <div class="stat-item">
+                    <div class="stat-num">240+</div>
+                    <div class="stat-label" data-translate="stat1">Aktiv Təqaüd</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">85%</div>
+                    <div class="stat-label" data-translate="stat2">Dəqiq Proqnoz</div>
+                </div>
+                    <div class="stat-item">
+                    <div class="stat-num">8+</div>
+                    <div class="stat-label" data-translate="stat3">Ölkə</div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p data-translate="footerText">© 2025 EduMatch AI | Gələcəyini Kəşf Et</p>
+            </footer>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="toast" class="toast hidden">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
